@@ -848,6 +848,25 @@
 		transition: background-color 0.15s steps(2);
 	}
 
+	/* the cv tile holds two links, one per language, split by a hairline: stacked halves on wide screens, side by side on phones */
+	.cv-tile a + a {
+		border-top: 1px solid color-mix(in srgb, var(--color-hr) 25%, transparent);
+	}
+
+	@media (min-width: 768px) {
+		.contact-tile.cv-tile a {
+			min-height: calc(clamp(9rem, 44vh, 26rem) / 2);
+			gap: 1rem;
+		}
+	}
+
+	@media (max-width: 767px) {
+		.cv-tile a + a {
+			border-top: 0;
+			border-left: 1px solid color-mix(in srgb, var(--color-hr) 25%, transparent);
+		}
+	}
+
 	.copy-button.copied {
 		color: var(--color-available);
 	}
