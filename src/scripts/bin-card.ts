@@ -34,8 +34,12 @@ const scenes = data.scenes.map((s) => ({
 }));
 
 /* stride 2: the filter skips every other pixel, so a pass takes seconds and not minutes */
+const starts: number[] = [];
+for (let s = 0; s + 3 <= N; s += 2) starts.push(s);
+/* on an even grid stride 2 stops one short of the edge, so the last window sits flush with it */
+if (starts[starts.length - 1] + 3 < N) starts.push(N - 3);
 const windows: [number, number][] = [];
-for (let r = 0; r + 3 <= N; r += 2) for (let c = 0; c + 3 <= N; c += 2) windows.push([c, r]);
+for (const r of starts) for (const c of starts) windows.push([c, r]);
 const firstStep = new Int32Array(N * N).fill(windows.length);
 windows.forEach(([wc, wr], step) => {
 	for (let r = wr; r < wr + 3; r++)
