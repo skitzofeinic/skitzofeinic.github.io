@@ -140,7 +140,24 @@ import Layout from '../layouts/layout.astro';
 		<!-- the strongest proof gets the most room: one card per project, led by a headline figure -->
 		<div class="project-cards">
 			<article class="snap-step">
-				<div class="project-card project-card-link">
+				<div class="project-card project-card-link project-card-backdrop">
+					<!-- a small turning version of sonic topology's listening brain, drawn behind the text -->
+					<canvas class="card-backdrop card-brain" aria-hidden="true"></canvas>
+					<p class="label">2026</p>
+					<h3 class="entry-title">
+						<!-- this link stretches over the whole card, so the card itself is clickable -->
+						<a href="https://sonic-topology.pages.dev/" target="_blank" rel="noopener noreferrer" class="underline card-link">sonic topology ↗</a>
+					</h3>
+					<p class="project-figure">spotify data visualization</p>
+					<p class="label">stats, charts and a 3D map of your taste</p>
+					<p class="entry-text">Load your Spotify history and see how your taste clusters &amp; shifts. Runs fully in the browser, nothing uploaded.</p>
+					<p class="entry-tools">typescript • react • three.js • web workers</p>
+				</div>
+			</article>
+			<article class="snap-step">
+				<div class="project-card project-card-link project-card-backdrop">
+					<!-- the model's real first-layer filter stepping across its own example photos, as in does ai bin it's explainer -->
+					<canvas class="card-backdrop card-bin" aria-hidden="true"></canvas>
 					<p class="label">2026</p>
 					<h3 class="entry-title">
 						<!-- this link stretches over the whole card, so the card itself is clickable -->
@@ -258,4 +275,9 @@ import Layout from '../layouts/layout.astro';
 			</ul>
 		</section>
 	</div>
+
+	<script>
+		import "../scripts/brain-card.ts";
+		import "../scripts/bin-card.ts";
+	</script>
 </Layout>

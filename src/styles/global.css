@@ -562,6 +562,30 @@
 		z-index: 2;
 	}
 
+	/* a card with a moving drawing behind its text: isolate keeps the drawing inside the card */
+	.project-card-backdrop {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+	}
+
+	/* it sits to the right and fades out towards the left, so the text over it stays easy to read */
+	.card-backdrop {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.7s;
+		mask-image: linear-gradient(to left, black 10%, transparent 75%);
+	}
+
+	.card-backdrop.is-drawn {
+		opacity: 0.35;
+	}
+
 	.project-card-link:hover {
 		border-color: var(--color-link-hover);
 	}
