@@ -528,10 +528,25 @@
 
 	.entries-index .entry > .entry-text {
 		grid-column: 2;
-		/* one line each; the detail lives in the cv */
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
+	}
+
+	/* smaller screens: a narrow year column leaves the description its room */
+	@media (min-width: 768px) and (max-width: 1199px) {
+		.entries-index .entry {
+			grid-template-columns: 4rem minmax(0, 1fr) 14rem;
+		}
+	}
+
+	/* too narrow for three columns: the tools go under the description */
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.entries-index .entry {
+			grid-template-columns: 4rem minmax(0, 1fr);
+		}
+
+		.entries-index .entry > .entry-tools {
+			grid-column: 2;
+			grid-row: 3;
+		}
 	}
 
 	/* personal projects: the strongest proof, so a card each with a headline figure */
@@ -580,11 +595,88 @@
 		border-bottom: 1px solid color-mix(in srgb, var(--color-hr) 25%, transparent);
 	}
 
-	.project-card-link:hover {
+	/* a project without a live site: the screenshot itself opens, full size */
+	.card-peek-link {
+		position: relative;
+		display: block;
+	}
+
+	.card-peek-link img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.card-peek-cue {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		padding: 0.3rem 0.6rem;
+		font-size: 0.75rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		background: #1d1d1d;
+	}
+
+	/* fills the screen, so a click or swipe beside the image never reaches the page behind it */
+	.image-modal[open] {
+		display: flex;
+		width: 100%;
+		max-width: none;
+		height: 100dvh;
+		max-height: none;
+		padding: 4rem 1rem 1rem;
+		overflow: auto;
+		overscroll-behavior: contain;
+		background: rgb(0 0 0 / 0.85);
+	}
+
+	/* margin auto centres it and, unlike justify-content, keeps the left edge reachable when it scrolls */
+	.image-modal img {
+		margin: auto;
+		max-width: 100%;
+		max-height: 100%;
+		width: auto;
+		height: auto;
+	}
+
+	.image-modal-close {
+		position: fixed;
+		top: 0.75rem;
+		right: 1rem;
+		padding: 0.6rem 1rem;
+		font-size: 0.8125rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-text);
+		background: black;
+		border: 1px solid currentColor;
+	}
+
+	.image-modal-close:hover {
+		color: var(--color-link-hover);
+	}
+
+	/* upright phones: too small to read when fitted, so it stays large and swipes sideways */
+	@media (max-width: 767px) and (orientation: portrait) {
+		.image-modal[open] {
+			touch-action: pan-x pinch-zoom;
+		}
+
+		.image-modal img {
+			max-width: none;
+			height: 65dvh;
+		}
+	}
+
+	/* :has, so pointing at a second link inside the card doesn't light up the card too */
+	.project-card-link:has(.card-link:hover) {
 		border-color: var(--color-link-hover);
 	}
 
-	.project-card-link:hover .card-link {
+	.card-link:hover {
 		color: var(--color-link-hover) !important;
 	}
 
@@ -706,7 +798,7 @@
 
 	.contact-tiles {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 1rem;
 	}
 
@@ -842,19 +934,41 @@
 		transition: background-color 0.15s steps(2);
 	}
 
-	/* the cv tile holds two links, one per language, split by a hairline: stacked halves on wide screens, side by side on phones */
+	/* the cv tile holds two links, one per language, split by a hairline: stacked halves in the row of four, side by side below that */
 	.cv-tile a + a {
 		border-top: 1px solid color-mix(in srgb, var(--color-hr) 25%, transparent);
 	}
 
-	@media (min-width: 768px) {
+	@media (min-width: 1600px) {
 		.contact-tile.cv-tile a {
 			min-height: calc(clamp(9rem, 44vh, 26rem) / 2);
 			gap: 1rem;
 		}
 	}
 
-	@media (max-width: 767px) {
+	/* two by two at half the height: four across is too narrow for the email address */
+	@media (min-width: 768px) and (max-width: 1599px) {
+		.contact-tiles {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.contact-tile a {
+			min-height: clamp(9rem, 22vh, 13rem);
+			gap: 1rem;
+		}
+
+		.cv-tile {
+			flex-direction: row;
+		}
+	}
+
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.contact-value {
+			font-size: 0.9rem;
+		}
+	}
+
+	@media (max-width: 1599px) {
 		.cv-tile a + a {
 			border-top: 0;
 			border-left: 1px solid color-mix(in srgb, var(--color-hr) 25%, transparent);
@@ -903,10 +1017,6 @@
 	@media (max-width: 767px) and (min-height: 501px) {
 		.project-cards {
 			display: block;
-		}
-
-		.entries-index .entry > .entry-text {
-			white-space: normal;
 		}
 
 		/* stacked under the text on phones, so it needs the same gap as everywhere else */

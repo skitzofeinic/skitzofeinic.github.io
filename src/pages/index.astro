@@ -4,6 +4,7 @@ import Layout from '../layouts/layout.astro';
 import binPeek from '../assets/does-ai-bin-it.webp';
 import sonicPeek from '../assets/sonic-topology.webp';
 import workbenchPeek from '../assets/agentic-workbench.webp';
+import workbenchFull from '../assets/agentic-workbench-full.webp';
 ---
 
 <Layout
@@ -187,7 +188,10 @@ import workbenchPeek from '../assets/agentic-workbench.webp';
 			</article>
 			<article class="snap-step">
 				<div class="project-card">
-					<Image src={workbenchPeek} alt="St. Orchid: a project overview listing tasks with their branch, model and status" class="card-peek" />
+					<a href={workbenchFull.src} target="_blank" rel="noopener noreferrer" class="card-peek card-peek-link" data-modal="workbench-modal">
+						<Image src={workbenchPeek} alt="St. Orchid: a project overview listing tasks with their branch, model and status" />
+						<span class="card-peek-cue">full size ↗</span>
+					</a>
 					<p class="label">2026</p>
 					<h3 class="entry-title">St. Orchid <span class="entry-tag entry-tag-status">in progress</span></h3>
 					<p class="project-figure">one app for code and daily life</p>
@@ -293,4 +297,9 @@ import workbenchPeek from '../assets/agentic-workbench.webp';
 			</ul>
 		</section>
 	</div>
+
+	<dialog id="workbench-modal" class="image-modal" aria-label="St. Orchid screenshot">
+		<form method="dialog"><button class="image-modal-close">close</button></form>
+		<img src={workbenchFull.src} width={workbenchFull.width} height={workbenchFull.height} loading="lazy" alt="St. Orchid: a project page with its tasks, chats, recent commits and a chat panel" />
+	</dialog>
 </Layout>

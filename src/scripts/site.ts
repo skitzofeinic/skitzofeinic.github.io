@@ -526,6 +526,8 @@ function pageContaining(panel: HTMLElement) {
 /* ---------- stepping: wheel, keys ---------- */
 
 function stepPanel(direction: number) {
+	/* the wheel and keys still land here while a screenshot is open over the page */
+	if (document.querySelector("dialog[open]")) return;
 	/* the loop copy counts as a step too, so the slide carries on round to the start */
 	const targets = phoneMode.matches ? pages : allPanels;
 
@@ -749,6 +751,17 @@ if (localTime) {
 	tick();
 	setInterval(tick, 15000);
 }
+
+/* screenshots open in a modal; without script, or with ctrl/cmd, the link opens the image itself */
+document.querySelectorAll<HTMLAnchorElement>("[data-modal]").forEach((link) => {
+	const modal = document.getElementById(link.dataset.modal ?? "") as HTMLDialogElement | null;
+	link.addEventListener("click", (e) => {
+		if (!modal || e.ctrlKey || e.metaKey || e.shiftKey) return;
+		e.preventDefault();
+		modal.showModal();
+	});
+	modal?.addEventListener("click", () => modal.close());
+});
 
 /* copy buttons: copy their text, then say so for a moment */
 document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
