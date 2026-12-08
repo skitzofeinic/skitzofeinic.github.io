@@ -1,5 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/layout.astro';
+import binPeek from '../assets/does-ai-bin-it.webp';
+import sonicPeek from '../assets/sonic-topology.webp';
+import workbenchPeek from '../assets/agentic-workbench.webp';
 ---
 
 <Layout
@@ -140,9 +144,8 @@ import Layout from '../layouts/layout.astro';
 		<!-- the strongest proof gets the most room: one card per project, led by a headline figure -->
 		<div class="project-cards">
 			<article class="snap-step">
-				<div class="project-card project-card-link project-card-backdrop">
-					<!-- a small turning version of sonic topology's listening brain, drawn behind the text -->
-					<canvas class="card-backdrop card-brain" aria-hidden="true"></canvas>
+				<div class="project-card project-card-link">
+					<Image src={sonicPeek} alt="sonic topology: a 3D map of linked artists" class="card-peek" />
 					<p class="label">2026</p>
 					<h3 class="entry-title">
 						<!-- this link stretches over the whole card, so the card itself is clickable -->
@@ -155,13 +158,12 @@ import Layout from '../layouts/layout.astro';
 				</div>
 			</article>
 			<article class="snap-step">
-				<div class="project-card project-card-link project-card-backdrop">
-					<!-- the model's real first-layer filter stepping across its own example photos, as in does ai bin it's explainer -->
-					<canvas class="card-backdrop card-bin" aria-hidden="true"></canvas>
-					<p class="label">2026</p>
+				<div class="project-card project-card-link">
+					<Image src={binPeek} alt="does ai bin it?: a photo of waste next to four bins to choose from" class="card-peek" />
+					<p class="label">2026 • <a href="https://github.com/skitzofeinic/does-ai-bin-it" target="_blank" rel="noopener noreferrer" class="underline card-repo" aria-label="does ai bin it? on github">github ↗</a></p>
 					<h3 class="entry-title">
 						<!-- this link stretches over the whole card, so the card itself is clickable -->
-						<a href="https://github.com/skitzofeinic/does-ai-bin-it" target="_blank" rel="noopener noreferrer" class="underline card-link">does ai bin it? ↗</a>
+						<a href="https://does-ai-bin-it.pages.dev/" target="_blank" rel="noopener noreferrer" class="underline card-link">does ai bin it? ↗</a>
 					</h3>
 					<!-- accuracy on the 380 unseen test photos, from the project README -->
 					<dl class="model-scores">
@@ -181,6 +183,17 @@ import Layout from '../layouts/layout.astro';
 					<p class="label">accuracy on 380 unseen photos</p>
 					<p class="entry-text">Your waste sorting vs image classifiers. Two CNNs trained from scratch, one pretrained, all in the browser.</p>
 					<p class="entry-tools">python • pytorch • onnx runtime web • javascript</p>
+				</div>
+			</article>
+			<article class="snap-step">
+				<div class="project-card">
+					<Image src={workbenchPeek} alt="St. Orchid: a project overview listing tasks with their branch, model and status" class="card-peek" />
+					<p class="label">2026</p>
+					<h3 class="entry-title">St. Orchid <span class="entry-tag entry-tag-status">in progress</span></h3>
+					<p class="project-figure">one app for code and daily life</p>
+					<p class="label">coding agents • local llm • personal assistant</p>
+					<p class="entry-text">Agentic workbench that runs Claude Code tasks in parallel across projects, with a local LLM for private chat. Personal assistant in development.</p>
+					<p class="entry-tools">rust • tauri • react • typescript • llama.cpp • claude agent sdk</p>
 				</div>
 			</article>
 			<article class="snap-step">
@@ -275,9 +288,4 @@ import Layout from '../layouts/layout.astro';
 			</ul>
 		</section>
 	</div>
-
-	<script>
-		import "../scripts/brain-card.ts";
-		import "../scripts/bin-card.ts";
-	</script>
 </Layout>
