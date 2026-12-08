@@ -731,7 +731,10 @@ document.querySelectorAll<HTMLElement>(".model-bar").forEach((bar) => {
  */
 const timelines = Array.from(document.querySelectorAll<HTMLElement>(".timeline"));
 function scaleTimelines() {
-	const longest = Math.min(220, Math.max(120, scroller.clientHeight * 0.3));
+	/* as tall as still fits one screen, so a short entry looks short next to a long one; phones have no room to stretch */
+	const longest = phoneMode.matches
+		? Math.min(220, Math.max(120, scroller.clientHeight * 0.3))
+		: Math.min(320, Math.max(120, scroller.clientHeight * 0.36));
 	for (const timeline of timelines) {
 		const months = Array.from(
 			timeline.querySelectorAll<HTMLElement>(".entry"),
