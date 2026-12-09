@@ -762,6 +762,7 @@ document.querySelectorAll<HTMLAnchorElement>("[data-modal]").forEach((link) => {
 		if (!modal || e.ctrlKey || e.metaKey || e.shiftKey) return;
 		e.preventDefault();
 		modal.showModal();
+		modal.querySelector("video")?.play();
 	});
 	modal?.addEventListener("click", () => modal.close());
 });
