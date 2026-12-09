@@ -667,8 +667,8 @@
 			touch-action: pan-x pinch-zoom;
 		}
 
-		.image-modal img,
-		.image-modal video {
+		/* the video has its own fullscreen, so it just fits the width */
+		.image-modal img {
 			max-width: none;
 			height: 65dvh;
 		}

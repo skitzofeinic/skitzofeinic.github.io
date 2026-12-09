@@ -764,7 +764,9 @@ document.querySelectorAll<HTMLAnchorElement>("[data-modal]").forEach((link) => {
 		modal.showModal();
 		modal.querySelector("video")?.play();
 	});
-	modal?.addEventListener("click", () => modal.close());
+	// clicks on the video are its own controls; anywhere else closes
+	modal?.addEventListener("click", (e) => (e.target as Element).tagName !== "VIDEO" && modal.close());
+	modal?.addEventListener("close", () => modal.querySelector("video")?.pause());
 });
 
 /* copy buttons: copy their text, then say so for a moment */
