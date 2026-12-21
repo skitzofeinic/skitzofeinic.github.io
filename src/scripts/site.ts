@@ -755,20 +755,6 @@ if (localTime) {
 	setInterval(tick, 15000);
 }
 
-/* screenshots open in a modal; without script, or with ctrl/cmd, the link opens the image itself */
-document.querySelectorAll<HTMLAnchorElement>("[data-modal]").forEach((link) => {
-	const modal = document.getElementById(link.dataset.modal ?? "") as HTMLDialogElement | null;
-	link.addEventListener("click", (e) => {
-		if (!modal || e.ctrlKey || e.metaKey || e.shiftKey) return;
-		e.preventDefault();
-		modal.showModal();
-		modal.querySelector("video")?.play();
-	});
-	// clicks on the video are its own controls; anywhere else closes
-	modal?.addEventListener("click", (e) => (e.target as Element).tagName !== "VIDEO" && modal.close());
-	modal?.addEventListener("close", () => modal.querySelector("video")?.pause());
-});
-
 /* copy buttons: copy their text, then say so for a moment */
 document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
 	button.addEventListener("click", async () => {

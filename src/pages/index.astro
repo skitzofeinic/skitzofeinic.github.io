@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/layout.astro';
 import binPeek from '../assets/does-ai-bin-it.webp';
 import sonicPeek from '../assets/sonic-topology.webp';
+import orchidPeek from '../assets/st-orchid.webp';
 ---
 
 <Layout
@@ -191,13 +192,14 @@ import sonicPeek from '../assets/sonic-topology.webp';
 				</div>
 			</article>
 			<article class="snap-step">
-				<div class="project-card">
-					<a href="/workbench-hero.mp4" target="_blank" rel="noopener noreferrer" class="card-peek card-peek-link" data-modal="workbench-modal">
-						<video src="/workbench-hero.mp4" poster="/workbench-hero.webp" autoplay muted loop playsinline aria-label="St. Orchid in use: running coding tasks across projects"></video>
-						<span class="card-peek-cue">watch ↗</span>
-					</a>
+				<div class="project-card project-card-link">
+					<Image src={orchidPeek} alt="St. Orchid: the logo above the app's Projects screen" class="card-peek" />
 					<p class="label">2026</p>
-					<h3 class="entry-title">St. Orchid <span class="entry-tag entry-tag-status">in progress</span></h3>
+					<h3 class="entry-title">
+						<!-- this link stretches over the whole card, so the card itself is clickable -->
+						<a href="https://st-orchid.pages.dev/" target="_blank" rel="noopener noreferrer" class="underline card-link">St. Orchid ↗</a>
+						<span class="entry-tag entry-tag-status">in progress</span>
+					</h3>
 					<p class="project-figure">one app for code and daily life</p>
 					<p class="label">coding agents • local llm • personal assistant</p>
 					<p class="entry-text">Agentic workbench that runs Claude Code tasks in parallel across projects, with a local LLM for private chat. Personal assistant in development.</p>
@@ -302,8 +304,4 @@ import sonicPeek from '../assets/sonic-topology.webp';
 		</section>
 	</div>
 
-	<dialog id="workbench-modal" class="image-modal" aria-label="St. Orchid video">
-		<form method="dialog"><button class="image-modal-close">close</button></form>
-		<video src="/workbench-hero.mp4" poster="/workbench-hero.webp" controls muted loop playsinline preload="none" aria-label="St. Orchid in use: running coding tasks across projects"></video>
-	</dialog>
 </Layout>
