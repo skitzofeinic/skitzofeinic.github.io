@@ -755,6 +755,48 @@ if (localTime) {
 	setInterval(tick, 15000);
 }
 
+/* screenshots open full screen as a slide show: swipe, buttons or arrow keys */
+document.querySelectorAll<HTMLAnchorElement>("[data-slides]").forEach((link) => {
+	const dialog = document.getElementById(link.dataset.slides ?? "") as HTMLDialogElement | null;
+	const track = dialog?.querySelector<HTMLElement>(".slides-track");
+	const count = dialog?.querySelector<HTMLElement>(".slides-count");
+	if (!dialog || !track || !count) return;
+	const slides = [...track.querySelectorAll<HTMLElement>(".slide")];
+	let current = 0;
+
+	const show = (index: number) => {
+		current = index;
+		const text = `${index + 1} / ${slides.length} • ${slides[index].dataset.name}`;
+		if (count.textContent !== text) count.textContent = text;
+	};
+	const go = (index: number, behavior: ScrollBehavior) => {
+		show((index + slides.length) % slides.length);
+		track.scrollTo({ left: current * track.clientWidth, behavior });
+	};
+	const step = (direction: number) =>
+		go(current + direction, matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth");
+
+	link.addEventListener("click", (e) => {
+		if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+		e.preventDefault();
+		dialog.showModal();
+		go(0, "instant");
+	});
+	track.addEventListener("scrollend", () => show(Math.round(track.scrollLeft / track.clientWidth)));
+	window.addEventListener("resize", () => dialog.open && go(current, "instant"));
+	dialog.addEventListener("keydown", (e) => {
+		if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+		e.preventDefault();
+		step(e.key === "ArrowRight" ? 1 : -1);
+	});
+	dialog.addEventListener("click", (e) => {
+		const target = e.target as Element;
+		const button = target.closest<HTMLElement>("[data-step]");
+		if (button) step(Number(button.dataset.step));
+		else if (target.matches(".slides, .slide")) dialog.close();
+	});
+});
+
 /* copy buttons: copy their text, then say so for a moment */
 document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
 	button.addEventListener("click", async () => {

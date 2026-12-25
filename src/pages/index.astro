@@ -5,6 +5,17 @@ import binPeek from '../assets/does-ai-bin-it.webp';
 import sonicPeek from '../assets/sonic-topology.webp';
 import orchidPeek from '../assets/st-orchid.webp';
 import scribblerPeek from '../assets/scribbler.webp';
+import scribblerSchool from '../assets/scribbler-school.webp';
+import scribblerMail from '../assets/scribbler-mail.webp';
+import scribblerCalendar from '../assets/scribbler-calendar.webp';
+import scribblerPersonal from '../assets/scribbler-personal.webp';
+
+const scribblerSlides = [
+	{ src: scribblerSchool, name: 'school', alt: 'Scribbler, School tab: suggestions waiting for approval, the calendar and to-dos' },
+	{ src: scribblerMail, name: 'school mail', alt: 'Scribbler, School mail: the inbox with a message about an essay deadline open' },
+	{ src: scribblerCalendar, name: 'calendar', alt: 'Scribbler, Calendar: a week of lectures and study sessions' },
+	{ src: scribblerPersonal, name: 'personal', alt: 'Scribbler, Personal tab: a suggested appointment, a mail to answer, the calendar and to-dos' },
+];
 ---
 
 <Layout
@@ -209,7 +220,11 @@ import scribblerPeek from '../assets/scribbler.webp';
 			</article>
 			<article class="snap-step">
 				<div class="project-card">
-					<Image src={scribblerPeek} alt="Scribbler: the School tab with today's lecture and to-dos" class="card-peek" />
+					<!-- without script, or with ctrl/cmd, the link opens the first screenshot itself -->
+					<a href={scribblerSchool.src} target="_blank" rel="noopener noreferrer" class="card-peek-link" data-slides="scribbler-slides" aria-label="open the Scribbler screenshots">
+						<Image src={scribblerPeek} alt="Scribbler: the School tab with today's lecture and to-dos" class="card-peek" />
+						<span class="card-peek-cue">{scribblerSlides.length} screenshots</span>
+					</a>
 					<p class="label">2026</p>
 					<h3 class="entry-title">Scribbler <span class="entry-tag entry-tag-status">in progress</span></h3>
 					<p class="project-figure">school &amp; personal planner</p>
@@ -316,4 +331,19 @@ import scribblerPeek from '../assets/scribbler.webp';
 		</section>
 	</div>
 
+	<dialog id="scribbler-slides" class="slides" aria-label="Scribbler screenshots">
+		<form method="dialog"><button class="slides-button slides-close">close</button></form>
+		<div class="slides-track">
+			{scribblerSlides.map((slide) => (
+				<figure class="slide" data-name={slide.name}>
+					<Image src={slide.src} alt={slide.alt} widths={[1200, 2400]} sizes="100vw" />
+				</figure>
+			))}
+		</div>
+		<div class="slides-bar">
+			<button type="button" class="slides-button" data-step="-1" aria-label="previous screenshot">←</button>
+			<p class="slides-count" aria-live="polite"></p>
+			<button type="button" class="slides-button" data-step="1" aria-label="next screenshot">→</button>
+		</div>
+	</dialog>
 </Layout>
