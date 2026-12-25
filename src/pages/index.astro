@@ -4,6 +4,7 @@ import Layout from '../layouts/layout.astro';
 import binPeek from '../assets/does-ai-bin-it.webp';
 import sonicPeek from '../assets/sonic-topology.webp';
 import orchidPeek from '../assets/st-orchid.webp';
+import scribblerPeek from '../assets/scribbler.webp';
 ---
 
 <Layout
@@ -204,6 +205,17 @@ import orchidPeek from '../assets/st-orchid.webp';
 					<p class="label">coding agents • git worktrees • local llm</p>
 					<p class="entry-text">Desktop app that runs Claude Code tasks in parallel across projects, each in its own git worktree, with a local LLM for the cheap jobs so they don't use Claude.</p>
 					<p class="entry-tools">rust • tauri • react • typescript • llama.cpp • claude agent sdk</p>
+				</div>
+			</article>
+			<article class="snap-step">
+				<div class="project-card">
+					<Image src={scribblerPeek} alt="Scribbler: suggested appointments from mail, waiting for approval" class="card-peek" />
+					<p class="label">2026</p>
+					<h3 class="entry-title">Scribbler <span class="entry-tag entry-tag-status">in progress</span></h3>
+					<p class="project-figure">your mail, turned into to-dos</p>
+					<p class="label">local llm • gmail • google calendar</p>
+					<p class="entry-text">Desktop app where a local LLM reads mail and suggests to-dos and appointments. Nothing is added without approval. Grew out of St. Orchid.</p>
+					<p class="entry-tools">qwen3.5 • llama.cpp • rust • tauri • react • sqlite</p>
 				</div>
 			</article>
 			<article class="snap-step">
